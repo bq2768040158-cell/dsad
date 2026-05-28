@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111512" />
+    <meta
+      name="description"
+      content="雪乐滋，一个半气泡饮料半巧克力冰棒的梗音效互动 App 原型。"
+    />
+    <title>雪乐滋</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css?v=perfMobile1" />
+    <link rel="preload" href="./assets/xuelezi-character.glb?v=cdnReady1" as="fetch" crossorigin />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="screen">
+        <section class="view is-active" id="view-stage" aria-labelledby="stageTitle">
+          <button class="mascot-button" id="mascotButton" type="button" aria-label="触发雪乐滋能量">
+            <span class="mascot-glow" aria-hidden="true"></span>
+            <span class="mascot is-model" aria-hidden="true">
+              <canvas id="mascot3d"></canvas>
+              <span class="model-empty" id="modelEmpty" hidden>
+                <strong>等待导入真人级 3D 模型</strong>
+                <span>放入 assets/xuelezi-character.glb</span>
+              </span>
+            </span>
+          </button>
+
+          <div class="meter" aria-label="当前能量">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="stat-row" aria-label="能量状态">
+            <div>
+              <strong id="bubbleStat">78%</strong>
+              <span>气泡</span>
+            </div>
+            <div>
+              <strong id="crunchStat">64%</strong>
+              <span>巧脆</span>
+            </div>
+            <div>
+              <strong id="comboStat">0</strong>
+              <span>连击</span>
+            </div>
+          </div>
+
+          <section class="control-band" aria-label="全局控制">
+            <label class="range-control">
+              <span>火力</span>
+              <input id="intensityRange" type="range" min="1" max="10" value="7" />
+              <output id="intensityValue" for="intensityRange">7</output>
+            </label>
+            <label class="switch-control">
+              <input id="turboSwitch" type="checkbox" />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>双倍速</span>
+            </label>
+          </section>
+
+          <section class="quick-row" aria-labelledby="stageTitle">
+            <h2 id="stageTitle">雪乐滋主场</h2>
+            <div class="quick-grid" id="quickGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-sounds" aria-labelledby="soundsTitle">
+          <div class="section-head">
+            <h2 id="soundsTitle">爆梗音效盒</h2>
+            <span id="soundCount">8 组</span>
+          </div>
+          <div class="sound-grid" id="soundGrid"></div>
+        </section>
+
+        <section class="view settings-view" id="view-settings" aria-labelledby="settingsTitle">
+          <div class="settings-page">
+            <h2 id="settingsTitle">由忧郁的小蓝人制作</h2>
+            <p>仅供娱乐</p>
+            <button class="settings-back-button" id="settingsBackButton" type="button">返回</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="action-dock" aria-label="底部工具">
+        <button class="dock-button dock-round" id="muteButton" type="button" aria-label="关闭背景音乐" title="关闭背景音乐">
+          <span aria-hidden="true">🎵</span>
+        </button>
+        <button class="dock-button dock-round tab-button is-active" type="button" data-target="view-stage" aria-current="page">
+          <span aria-hidden="true">♻</span>
+        </button>
+        <button class="dock-button dock-pill run-button" id="runButton" type="button" aria-label="提醒嘴唇发紫">
+          <span>提醒嘴唇发紫</span>
+        </button>
+        <button
+          class="dock-button dock-round tab-button"
+          type="button"
+          data-target="view-settings"
+          aria-label="设置"
+        >
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </nav>
+    </div>
+
+    <audio id="mascotClickVoice" src="./assets/xuelezi-mascot-click-voice.mp4?v=mascotVoice2" preload="auto"></audio>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js?v=cdnReady1"></script>
+    <script type="module" src="./scene3d.js?v=greenArmNoGhost1"></script>
+  </body>
+</html>
